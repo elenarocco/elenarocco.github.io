@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antonia Rocco · Desarrolladora full stack</title>
+<meta name="description" content="Portafolio de Antonia Rocco, desarrolladora full stack en Santiago de Chile: .NET, Angular, React, SQL y AWS.">
+<meta property="og:title" content="Antonia Rocco · Desarrolladora full stack">
+<meta property="og:description" content="Del problema a producción. Proyectos, stack y trayectoria.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Serif:ital@0;1&family=Exo+2:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f3f6ff;--ice:#dde6ff;--mist:#c6d3ff;--peri:#6f7dff;--blue:#2236ff;--deep:#0b1670;--ink:#0d1442;--soft:#55608f;--lilac:#c7b6ff;--pink:#ffc6ec;--line:rgba(34,54,255,.22);--glass:rgba(255,255,255,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{margin:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+.band{position:relative;padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05}
+h2{font-family:Michroma,sans-serif;font-size:clamp(28px,4vw,48px);letter-spacing:-.01em;margin-bottom:12px}
+h2 em,h1 em{font-family:"Instrument Serif",serif;font-style:italic;letter-spacing:0}
+p{margin:0 0 14px;max-width:66ch}
+.hud{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--soft);letter-spacing:.04em}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker::before{content:"✦";color:var(--blue)}
+.chrome{background:linear-gradient(180deg,#0b1670 0%,#2c3cc9 38%,#eef2ff 50%,#6f7dff 60%,#0b1670 100%);filter:drop-shadow(0 2px 0 rgba(255,255,255,.8));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* carga */
+#boot{position:fixed;inset:0;z-index:50;background:#0a14c8;color:#5d7dff;overflow:hidden;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#boot.off{opacity:0;visibility:hidden}
+#boot pre{position:absolute;inset:0;margin:0;font:13px/1.15 "Share Tech Mono",monospace;white-space:pre;overflow:hidden;opacity:.85}
+#boot .box{position:relative;background:#0a14c8;border:2px solid #8fa8ff;padding:22px 28px;text-align:center;color:#e6ecff;box-shadow:0 0 0 6px #0a14c8,0 0 0 8px #8fa8ff}
+#boot .box b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(18px,3vw,26px);letter-spacing:.06em}
+#boot .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(56px,10vw,96px);line-height:1;margin:8px 0}
+#boot .bar{height:4px;background:#2a3cff;margin-top:10px}
+#boot .bar i{display:block;height:100%;width:0;background:#e6ecff}
+#boot button{margin-top:14px;background:none;border:1px solid #8fa8ff;color:#e6ecff;padding:10px 18px;min-height:44px;cursor:pointer;font-family:"Share Tech Mono",monospace}
+
+/* barra */
+.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;padding-inline:max(3vw,12px)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:21}
+.top nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(34,54,255,.12),inset 0 1px 0 #fff;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 35% 30%,#fff,#9fb0ff 35%,#2236ff 75%);font-size:18px;flex:none}
+.top .links{display:flex;gap:4px;flex-wrap:wrap;margin-right:auto}
+.top .links a{text-decoration:none;color:var(--soft);font-size:14px;padding:8px 12px;border-radius:999px}
+.top .links a:hover,.top .links a:focus-visible,.top .links a.on{color:var(--ink);background:#fff}
+.top .clock{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--soft);white-space:nowrap}
+.top .hi{text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:var(--blue);padding:9px 16px;border-radius:999px;white-space:nowrap}
+
+/* portada */
+.hero{margin-top:-60px;padding-top:120px;overflow:hidden;background:radial-gradient(70% 70% at 78% 40%,#ffffff 0%,#e7ecff 30%,#c9d4ff 60%,#aebcff 100%)}
+.hero svg.ribbons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;min-height:min(78vh,760px)}
+.hero h1{font-family:Michroma,sans-serif;font-size:clamp(44px,8vw,104px);letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero .role{font-size:clamp(17px,1.8vw,21px);margin:20px 0 10px;color:var(--ink)}
+.hero .role b{font-weight:600;color:var(--blue)}
+.hero .lead{color:var(--soft);font-size:17px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);border:1px solid rgba(255,255,255,.95);background:linear-gradient(180deg,#ffffff,#dfe6ff);box-shadow:0 6px 18px rgba(34,54,255,.15),inset 0 -2px 0 rgba(34,54,255,.08);cursor:pointer}
+.btn.main{color:#fff;border-color:#9fb0ff;background:linear-gradient(180deg,#7d8dff 0%,#2236ff 52%,#1626c9 53%,#5a6cff 100%)}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}
+
+/* disco */
+.stage{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center;perspective:900px}
+.disc{position:absolute;inset:8%;border-radius:50%;transform-style:preserve-3d;transition:transform .25s ease-out}
+.disc .face{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#f7f9ff,#b9c4f2,#ffffff,#c9b8ff,#f3f6ff,#9fb0e8,#ffd6f2,#ffffff,#b9c4f2,#f7f9ff);box-shadow:0 30px 60px rgba(11,22,112,.28),inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 60px rgba(34,54,255,.18);animation:spin 14s linear infinite}
+.disc .face::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 3px,rgba(34,54,255,.05) 3px 4px)}
+.disc .face::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#0d1442 0 18%,#eef2ff 19% 34%,rgba(255,255,255,.2) 35% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
+.disc .shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.85) 45%,transparent 60%);mix-blend-mode:screen;pointer-events:none}
+.disc .label{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-family:Michroma,sans-serif;font-size:clamp(10px,1.3vw,14px);color:var(--deep);letter-spacing:.2em;white-space:nowrap}
+.cross{position:absolute;width:64px;height:64px;border:1px solid var(--line);border-radius:50%}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--blue);opacity:.6}
+.cross::before{left:50%;top:-10px;bottom:-10px;width:1px}.cross::after{top:50%;left:-10px;right:-10px;height:1px}
+.tag-hud{position:absolute;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);border-radius:10px;padding:8px 12px;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(34,54,255,.12)}
+.barcode{height:22px;width:92px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+.star{position:absolute;color:#fff;text-shadow:0 0 12px #9fb0ff;pointer-events:none}
+.tw{animation:twinkle 3s ease-in-out infinite}
+
+/* cinta */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink);color:#e6ecff;padding-block:16px}
+.marquee .track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.marquee span{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,4vw,44px);padding-right:36px;white-space:nowrap}
+.marquee span b{font-family:Michroma,sans-serif;font-style:normal;font-weight:400;font-size:.6em;letter-spacing:.08em;color:#9fb0ff}
+
+/* lluvia de código */
+.matrix{position:relative;overflow:hidden;background:linear-gradient(180deg,#ebe8f8,#dfe4f1);display:grid;place-items:center;text-align:center;min-height:clamp(340px,46vw,500px);padding:48px max(5vw,16px)}
+.matrix canvas{position:absolute;inset:0;width:100%;height:100%}
+.mx-copy{position:relative;padding:28px clamp(16px,4vw,48px);background:radial-gradient(closest-side,rgba(236,234,249,.95),rgba(232,233,247,.7) 70%,rgba(232,233,247,0))}
+.mx-copy .hud{color:#6f7dff;margin-bottom:14px}
+.mx-big{font-family:Michroma,sans-serif;font-size:clamp(24px,4.2vw,52px);line-height:1.15;color:#0d1442;margin:0 auto 16px;max-width:none}
+.mx-big em{font-family:"Instrument Serif",serif;font-style:italic;color:#6a55d8;font-size:1.15em}
+.mx-sub{color:#55608f;font-size:clamp(16px,1.6vw,19px);margin:0 auto}
+
+/* sobre mi */
+.about{background:linear-gradient(180deg,var(--paper),#e9eeff)}
+.about .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:28px}
+.about .big{font-size:clamp(20px,2.2vw,27px);line-height:1.4;font-weight:300;color:var(--ink)}
+.about .big em{font-family:"Instrument Serif",serif;font-size:1.15em;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{position:relative;border-radius:18px;padding:18px 18px 20px;background:linear-gradient(160deg,#ffffff,#e3e9ff);border:1px solid #fff;box-shadow:0 10px 30px rgba(34,54,255,.1)}
+.stat b{display:block;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--blue)}
+.stat span{display:block;font-size:14px;color:var(--soft);margin-top:6px}
+.stat .hud{position:absolute;top:12px;right:14px;font-size:11px}
+
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
+.hw{position:relative;border-radius:20px;padding:22px 20px;background:var(--ink);color:#c9d4ff;overflow:hidden;transition:transform .25s,background .25s}
+.hw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#6f7dff,#c7b6ff,#ffc6ec);transform:scaleX(.25);transform-origin:left;transition:transform .35s}
+.hw:hover,.hw:focus-within{transform:translateY(-6px);background:#101c80}
+.hw:hover::after,.hw:focus-within::after{transform:scaleX(1)}
+.hw .hud{color:#9fb0ff}
+.hw b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(18px,1.8vw,22px);color:#fff;margin:10px 0 8px}
+.hw p{font-size:15px;margin:0}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+
+/* proyectos */
+.work{background:radial-gradient(90% 70% at 20% 10%,#ffffff 0%,#dfe6ff 45%,#c3cfff 100%);overflow:hidden}
+.player{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
+.tracks{display:flex;flex-direction:column;gap:8px}
+.tr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:60px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5);cursor:pointer;transition:background .2s,transform .2s}
+.tr:hover{background:rgba(255,255,255,.85);transform:translateX(4px)}
+.tr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tr[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tr .n{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--peri)}
+.tr[aria-selected=true] .n{color:#9fb0ff}
+.tr b{font-weight:600;display:block}
+.tr small{display:block;font-size:13px;opacity:.7}
+.tr .y{font-family:"Share Tech Mono",monospace;font-size:12px;opacity:.7}
+.panel{position:relative;border-radius:24px;padding:clamp(20px,3vw,32px);background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(230,236,255,.85));border:1px solid #fff;box-shadow:0 20px 50px rgba(11,22,112,.15)}
+.panel .head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.mini{width:84px;height:84px;flex:none;border-radius:50%;background:conic-gradient(#f7f9ff,#b9c4f2,#fff,#c9b8ff,#f3f6ff,#ffd6f2,#fff,#f7f9ff);box-shadow:0 10px 24px rgba(11,22,112,.25);position:relative;animation:spin 6s linear infinite}
+.mini::after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 30%,#eef2ff 32%)}
+.panel h3{font-family:Michroma,sans-serif;font-size:clamp(20px,2.4vw,28px)}
+.panel .where{color:var(--soft);font-size:14px;margin-top:4px}
+.panel p{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--deep)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.step{border-radius:14px;padding:12px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--soft)}
+.step b{display:block;color:var(--ink);font-size:14px}
+.step.hl{background:var(--blue);border-color:var(--blue);color:#dfe5ff}
+.step.hl b{color:#fff}
+.role2{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:#eef1ff;border:1px solid var(--line);font-size:14px;margin-bottom:14px}
+.did{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.did li{position:relative;padding-left:22px;font-size:15px}
+.did li::before{content:"✦";position:absolute;left:0;top:0;color:var(--blue)}
+.win{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#eef1ff,#f6eeff);border:1px solid #fff;font-size:15px;color:var(--ink);margin:4px 0 6px}
+.win .hud{color:var(--blue)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px;margin-left:auto}
+.eq i{width:4px;background:var(--blue);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* stack */
+.stackb{background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;color:var(--soft)}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.pill{border-radius:16px;padding:18px;background:linear-gradient(160deg,#ffffff,#e6ebff);border:1px solid #fff;box-shadow:0 8px 24px rgba(34,54,255,.08);transition:transform .2s,box-shadow .2s}
+.pill:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,54,255,.18)}
+.pill b{display:block;font-family:Michroma,sans-serif;font-weight:400;font-size:15px}
+.pill span{font-size:13px;color:var(--soft)}
+
+/* ventana de descargas */
+.app{margin-top:24px;border-radius:12px;overflow:hidden;border:1px solid #6f86e8;background:#f7f9ff;box-shadow:0 24px 60px rgba(11,22,112,.25),0 0 0 4px rgba(255,255,255,.6);font-family:Tahoma,Verdana,"Exo 2",sans-serif}
+.tbar{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(180deg,#8fb0ff 0%,#3d63e6 45%,#2846c9 55%,#4f78f0 100%);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.tbar .ico{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffc6ec 40%,#c7b6ff);color:#2236ff;font-size:12px}
+.wbtn{margin-left:auto;display:flex;gap:4px}.wbtn i{font-style:normal;width:22px;height:20px;display:grid;place-items:center;border-radius:4px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,#a9c2ff,#4a6fe8);font-size:12px}.wbtn i:last-child{background:linear-gradient(180deg,#ff9fb8,#e0466b)}
+.player2{display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(180deg,#0d1442,#1b2a8f);color:#c9d4ff}
+.pb{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #9fb0ff;cursor:pointer;color:#0d1442;background:radial-gradient(circle at 35% 30%,#fff,#9fb0ff 60%,#6f7dff)}
+.pb:focus-visible,.tb:focus-visible,.fl:focus-visible,.res tbody tr:focus-visible{outline:2px solid #ffc6ec;outline-offset:2px}
+.np{flex:1}.np .hud{color:#c9d4ff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:6px;border-radius:3px;background:#06103a;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6f7dff,#c7b6ff,#ffc6ec)}
+.vu{display:flex;gap:2px;align-items:flex-end;height:22px}.vu i{width:4px;background:linear-gradient(0deg,#6fe3a6,#ffe06f 70%,#ff7a9a);height:4px}
+.app.on .vu i{animation:eq .8s ease-in-out infinite}.app.on .vu i:nth-child(2n){animation-delay:-.4s}.app.on .vu i:nth-child(3n){animation-delay:-.2s}
+.tool{display:flex;gap:4px;padding:8px 10px 0;background:linear-gradient(180deg,#eef2ff,#dde5ff);border-bottom:1px solid #b9c6f2}
+.tb{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid #b9c6f2;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#fff,#e3e9ff);cursor:pointer;font-family:inherit;font-size:13px;color:#33407a}
+.tb[aria-selected=true]{background:#f7f9ff;color:#0d1442;font-weight:700;position:relative;top:1px}
+.search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px}
+.search input{flex:1 1 220px;min-height:44px;font:16px Tahoma,Verdana,sans-serif;padding:0 12px;border:1px solid #9fb0e8;border-radius:6px;background:#fff;box-shadow:inset 0 2px 3px rgba(11,22,112,.08)}
+.search input:focus{outline:2px solid #6f7dff}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fl{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #b9c6f2;background:#fff;cursor:pointer;font-family:inherit;font-size:13px;color:#33407a}
+.fl[aria-pressed=true]{background:#2846c9;border-color:#2846c9;color:#fff}
+.tablewrap{overflow-x:auto;max-height:420px;overflow-y:auto;border-top:1px solid #d6def8}
+.res{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.res th{position:sticky;top:0;text-align:left;font-weight:700;padding:8px 10px;color:#33407a;background:linear-gradient(180deg,#fff,#e3e9ff);border-bottom:1px solid #b9c6f2;border-right:1px solid #d6def8;white-space:nowrap}
+.res td{padding:8px 10px;border-bottom:1px solid #e6ebfb;color:#1a2152;white-space:nowrap}
+.res tbody tr{cursor:pointer}
+.res tbody tr:nth-child(even){background:#eef2ff}
+.res tbody tr:hover{background:#dfe6ff}
+.res tbody tr.sel{background:#2846c9}.res tbody tr.sel td{color:#fff}
+.fi{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:4px;font-size:10px;color:#fff;background:linear-gradient(180deg,#9fb0ff,#4a6fe8);vertical-align:-3px}
+.ok2{color:#13804a;font-weight:700}.res tr.sel .ok2{color:#b9ffd8}
+.dbar{width:160px;height:14px;border:1px solid #9fb0e8;border-radius:3px;background:#fff;overflow:hidden;display:inline-block;vertical-align:middle}
+.dbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#3fd07f 0 8px,#2fb66c 8px 10px)}
+.dbar.run i{width:60%;background:repeating-linear-gradient(90deg,#9fb0ff 0 8px,#6f7dff 8px 10px);animation:load 2.4s ease-in-out infinite}
+.status{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:6px 12px;background:linear-gradient(180deg,#e3e9ff,#d0daff);border-top:1px solid #b9c6f2;color:#33407a;font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(170%)}}
+
+/* trayectoria */
+.path{background:linear-gradient(180deg,#e9eeff,#d6dfff)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px;perspective:900px}
+.item{border-radius:18px;padding:20px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 10px 30px rgba(11,22,112,.1);transition:transform .2s ease-out}
+.item .when{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--blue)}
+.item h3{font-size:17px;font-weight:600;margin:8px 0 6px;line-height:1.3}
+.item p{font-size:15px;color:var(--soft);margin:0}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cert{display:flex;align-items:center;gap:10px;border-radius:999px;padding:10px 16px;background:#fff;border:1px solid var(--line);font-size:14px}
+.cert::before{content:"✦";color:var(--blue)}
+.cert span{color:var(--soft)}
+
+/* contacto */
+.contact{overflow:hidden;background:radial-gradient(80% 90% at 70% 60%,#2236ff 0%,#0b1670 45%,#060c3d 100%);color:#e6ecff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact h2{color:#fff}
+.contact h2 em{color:#9fb0ff}
+.contact p{color:#c9d4ff;font-size:18px}
+.contact .hud{color:#9fb0ff}
+.contact .btn{color:var(--ink)}
+.contact .btn.main{color:#fff}
+.badge-wrap{perspective:900px;display:grid;justify-items:center}
+.strap{width:28px;height:90px;background:repeating-linear-gradient(180deg,#9fb0ff 0 10px,#c7b6ff 10px 20px);border-radius:4px 4px 0 0}
+.badge{width:min(100%,320px);border-radius:22px;padding:22px;color:var(--ink);background:linear-gradient(150deg,#ffffff 0%,#e3e9ff 40%,#ffe3f6 70%,#dfe6ff 100%);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 1px #fff;transform-style:preserve-3d;transition:transform .25s ease-out;position:relative;overflow:hidden}
+.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.9) 48%,transparent 60%);background-size:250% 100%;background-position:var(--gx,100%) 0;pointer-events:none}
+.badge .row{display:flex;justify-content:space-between;align-items:center}
+.badge .av{width:86px;height:86px;border-radius:50%;margin:18px 0 14px;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(34,54,255,.25);display:grid;place-items:center;font-family:Michroma,sans-serif;font-size:26px;color:#fff;background:radial-gradient(circle at 35% 30%,#fff,#9fb0ff 30%,#2236ff 80%)}
+.badge h3{font-family:Michroma,sans-serif;font-size:20px}
+.badge .r{color:var(--soft);font-size:14px;margin-top:4px}
+.badge .ok{display:inline-block;margin-top:16px;padding:6px 12px;border-radius:999px;background:#d9f7e6;color:#0d6b3a;font-family:"Share Tech Mono",monospace;font-size:13px}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:20px max(5vw,16px) calc(20px + env(safe-area-inset-bottom,0px));background:#060c3d;color:#9fb0ff;font-family:"Share Tech Mono",monospace;font-size:13px}
+
+/* destellos del cursor */
+.spark{position:fixed;z-index:40;pointer-events:none;color:#fff;font-size:14px;text-shadow:0 0 8px #6f7dff,0 0 2px #2236ff;animation:fade .9s ease-out forwards}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+@keyframes fade{to{opacity:0;transform:translate(var(--dx),24px) scale(.3)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+.rb{animation:drift 12s ease-in-out infinite}.rb2{animation:drift 16s ease-in-out infinite -6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#boot{display:none}}
+@media(max-width:900px){.hero .grid,.about .grid,.player,.contact .grid{grid-template-columns:minmax(0,1fr)}.stage{max-width:380px}.top .clock{display:none}}
+@media(max-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.top .links a{padding:8px 9px;font-size:13px}.top nav{border-radius:22px}}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><pre id="noise"></pre><div class="box"><b>ANTONIA.SYS</b><div class="num" id="count">000</div><div class="hud" style="color:#c9d4ff">cargando portafolio · vol.01</div><div class="bar"><i id="bar"></i></div><button id="skip" type="button">entrar ✦</button></div></div>
+
+<div class="top"><nav aria-label="Principal"><a class="logo" href="#inicio" aria-label="Inicio">✦</a><div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#stack">Stack</a><a href="#trayectoria">Trayectoria</a></div><span class="clock" id="clock">SCL 00:00:00</span><a class="hi" href="#contacto">Hablemos ↗</a></nav></div>
+
+<header class="band hero" id="inicio">
+<svg class="ribbons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="r1" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#6f7dff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="r2" x1="0" x2="1"><stop offset="0" stop-color="#c7b6ff" stop-opacity="0"/><stop offset=".6" stop-color="#8e9bff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="rb"><path d="M-100 760C300 520 600 900 980 620S1500 300 1720 420" fill="none" stroke="url(#r1)" stroke-width="70" opacity=".55"/><path d="M-100 790C320 560 620 930 990 660S1510 340 1720 460" fill="none" stroke="url(#r2)" stroke-width="2"/></g>
+<g class="rb2"><path d="M-100 300C260 160 560 420 900 280S1400 60 1720 160" fill="none" stroke="url(#r2)" stroke-width="40" opacity=".35"/><path d="M-100 320C270 190 570 450 910 310S1410 90 1720 190" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".9"/><path d="M-100 340C280 220 580 470 920 330S1420 120 1720 220" fill="none" stroke="#6f7dff" stroke-width="1" opacity=".5"/></g>
+<g font-family="Share Tech Mono,monospace" font-size="14" fill="#2236ff" opacity=".35"><text x="60" y="860">01 110 101 011 010.10 101 01011 · dream state</text><text x="1180" y="120">00:02:45 / 08</text></g>
+</svg>
+<div class="wrap grid">
+<div>
+<div class="hud kicker">PORTAFOLIO · VOL.01 · 2026</div>
+<h1><span class="chrome">Antonia</span><span class="chrome">Rocco</span></h1>
+<p class="role">Desarrolladora <b>full stack</b>. Del problema a producción.</p>
+<p class="lead">Escucho, diseño, programo y despliego. Tomo ese proceso que nadie quiere tocar y lo convierto en un sistema que la gente usa todos los días.</p>
+<div class="btns"><a class="btn main" href="#proyectos">▶ Ver proyectos</a><a class="btn" href="https://www.linkedin.com/in/antoniaroccocastillo">LinkedIn</a><a class="btn" href="https://github.com/elenarocco">GitHub</a><a class="btn" href="CV_Antonia_Rocco.pdf" target="_blank" rel="noopener">⬇ Descargar CV</a></div>
+<div class="meta hud"><span>✦ Santiago, Chile</span><span>✦ .NET · Angular · React · AWS</span><span>✦ disponible</span></div>
+</div>
+<div class="stage" id="stage">
+<div class="disc" id="disc"><div class="face"></div><div class="shine"></div><div class="label">SOFT CODE ™</div></div>
+<div class="cross" style="left:2%;top:6%"></div>
+<div class="tag-hud hud" style="right:0;top:4%">TRACK 01 / 08<br><span style="color:var(--blue)">▶ <span id="tc">00:00:00</span></span></div>
+<div class="tag-hud" style="left:0;bottom:8%"><div class="barcode"></div><div class="hud" style="font-size:11px;margin-top:4px">AR-2026-FS</div></div>
+<span class="star tw" style="left:14%;top:30%;font-size:22px">✦</span>
+<span class="star tw" style="right:8%;bottom:26%;font-size:30px;animation-delay:-1s">✦</span>
+<span class="star tw" style="left:46%;top:2%;font-size:16px;animation-delay:-2s">✦</span>
+</div>
+</div>
+</header>
+
+<section class="matrix" aria-label="Del problema a producción"><canvas id="rain" aria-hidden="true"></canvas><div class="mx-copy"><div class="hud">// antonia.rocco --full-stack</div><p class="mx-big">Código que resuelve<br><em>problemas reales</em>.</p><p class="mx-sub">Backend, frontend, nube y datos.</p></div></section>
+
+<section class="band about" id="sobre-mi"><div class="wrap">
+<div class="hud kicker">01 · SOBRE MÍ</div>
+<h2>Una desarrolladora <em>completa</em></h2>
+<div class="grid">
+<div>
+<p class="big">No me quedo en una sola capa. Me siento con quienes <em>viven el problema</em>, dibujo la solución, escribo el backend y el frontend, y la dejo funcionando en la nube.</p>
+<p>En mi práctica en MAF Chile desarrollé de punta a punta la plataforma que ordena cómo se piden los accesos del personal: login con Microsoft, correos automáticos, plazos, reportes y hasta un inventario de equipos que no estaba en el plan.</p>
+<p>Me mueve aprender. Si algo no lo sé, lo aprendo en el camino, y si algo se puede automatizar, lo automatizo. Soy Analista Programadora titulada y egresada de Ingeniería en Informática (Duoc UC).</p>
+</div>
+<div class="stats">
+<div class="stat"><span class="hud">01</span><b>2</b><span>años desarrollando full stack</span></div>
+<div class="stat"><span class="hud">02</span><b>1</b><span>plataforma completa lista para producción</span></div>
+<div class="stat"><span class="hud">03</span><b>4</b><span>flujos de aprobación en un solo sistema</span></div>
+<div class="stat"><span class="hud">04</span><b>246</b><span>tests automatizados en el backend</span></div>
+</div>
+</div>
+<div class="how" id="how"></div>
+</div></section>
+
+<section class="band work" id="proyectos"><div class="wrap">
+<div class="hud kicker">02 · PROYECTOS</div>
+<h2>Proyectos <em>destacados</em></h2>
+<p style="color:var(--soft)">Mi tracklist: elige un proyecto para ver el detalle.</p>
+<div class="player">
+<div class="tracks" role="tablist" aria-label="Proyectos" id="tracks"></div>
+<div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+</div>
+<p class="note">Los proyectos de empresas se describen de forma general, sin datos internos.</p>
+</div></section>
+
+<section class="band stackb" id="stack"><div class="wrap">
+<div class="hud kicker">03 · STACK</div>
+<h2>Herramientas con las que <em>construyo</em></h2>
+<p style="color:var(--soft)">Busca una tecnología, filtra por tipo o revisa mis descargas completadas.</p>
+<div class="app" id="app">
+<div class="tbar"><span class="ico">✦</span><span>SoftShare 2.0 · antonia_rocco</span><span class="wbtn" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+<div class="player2"><button type="button" class="pb" id="play" aria-label="Reproducir">▶</button><div class="np"><div class="hud" id="np">Sonando: antonia_rocco_fullstack.mp3</div><div class="prog"><i id="pg"></i></div></div><div class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="tool" role="tablist" aria-label="Vistas"><button type="button" class="tb" role="tab" aria-selected="true" data-v="buscar"><span aria-hidden="true">⌕</span>Buscar</button><button type="button" class="tb" role="tab" aria-selected="false" data-v="desc"><span aria-hidden="true">⬇</span>Descargas</button></div>
+<div class="view" id="v-buscar">
+<div class="search"><label class="sr" for="q">Buscar tecnología</label><input id="q" type="search" placeholder="Buscar tecnología… (ej: angular)" autocomplete="off"><div class="filters" id="filters"></div></div>
+<div class="tablewrap"><table class="res"><thead><tr><th>Archivo</th><th>Tipo</th><th>Usado en</th><th>Fuentes</th><th>Estado</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div class="view" id="v-desc" hidden><div class="tablewrap"><table class="res"><thead><tr><th>Descarga</th><th>Origen</th><th>Progreso</th></tr></thead><tbody id="dl"></tbody></table></div></div>
+<div class="status hud" id="status">Conectada</div>
+</div>
+</div></section>
+
+<section class="band path" id="trayectoria"><div class="wrap">
+<div class="hud kicker">04 · TRAYECTORIA</div>
+<h2>El camino <em>hasta aquí</em></h2>
+<div class="timeline" id="timeline"></div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap grid">
+<div>
+<div class="hud kicker">05 · CONTACTO</div>
+<h2>Construyamos algo <em>juntos</em></h2>
+<p>Si buscas a alguien que tome un problema y lo lleve hasta producción, conversemos. Estoy lista para mi próximo desafío como desarrolladora full stack.</p>
+<div class="btns"><a class="btn main" href="https://www.linkedin.com/in/antoniaroccocastillo">Escríbeme por LinkedIn ↗</a><a class="btn" href="https://github.com/elenarocco">Ver mi GitHub</a><a class="btn" href="CV_Antonia_Rocco.pdf" target="_blank" rel="noopener">⬇ Descargar CV</a></div>
+</div>
+<div class="badge-wrap"><div class="strap"></div><div class="badge" id="badge">
+<div class="row"><span class="hud">PASE DE ACCESO</span><span class="hud">✦ AR</span></div>
+<img class="av" src="antonia-av.jpg" alt="Foto de Antonia Rocco" width="86" height="86">
+<h3>Antonia Rocco</h3>
+<div class="r">Desarrolladora full stack</div>
+<div class="row" style="margin-top:14px"><div class="barcode"></div><span class="hud">VOL.01</span></div>
+<span class="ok">● acceso concedido</span>
+</div></div>
+</div></section>
+
+<footer><span>✦ Antonia Rocco Castillo · Santiago de Chile</span><span>hecho a mano · 2026</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* carga */
+const boot=$('#boot');
+const closeBoot=()=>{boot.classList.add('off');clearInterval(nz)};
+let nz=0;
+let seen=false;try{seen=!!localStorage.getItem('ar-boot');localStorage.setItem('ar-boot','1')}catch(e){}
+if(reduce||seen){boot.classList.add('off')}else{
+ const chars='アイウエオカキクケコ#%&@$*+=/<>?ΣΔΩ01ЖЯ░▒▓■□◆◇▲▼';
+ const pre=$('#noise');
+ const fill=()=>{const cols=Math.ceil(innerWidth/7.2),rows=Math.ceil(innerHeight/15);let s='';for(let r=0;r<rows;r++){for(let c=0;c<cols;c++)s+=Math.random()<.12?' ':chars[(Math.random()*chars.length)|0];s+='\n'}pre.textContent=s};
+ fill();nz=setInterval(fill,120);
+ let n=0;const cnt=$('#count'),bar=$('#bar');
+ const step=()=>{n=Math.min(100,n+5+((Math.random()*6)|0));cnt.textContent=String(n).padStart(3,'0');bar.style.width=n+'%';if(n<100)setTimeout(step,24);else setTimeout(closeBoot,250)};
+ step();
+ $('#skip').addEventListener('click',closeBoot);
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeBoot()},{once:true});
+}
+
+/* reloj */
+const clock=$('#clock'),tc=$('#tc');const t0=Date.now();
+const tickC=()=>{const d=new Date();clock.textContent='SCL '+d.toTimeString().slice(0,8);const s=((Date.now()-t0)/1000)|0;tc.textContent=[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+tickC();setInterval(tickC,1000);
+
+/* cinta */
+const H=[['Escucho','Levanto requisitos con las áreas y entiendo cómo trabajan hoy, antes de escribir una línea.'],['Diseño','Pantallas claras en Figma, pensadas para quien las va a usar todos los días.'],['Construyo','Backend en .NET y C#, frontend en Angular o React, y bases de datos SQL.'],['Despliego','Docker, GitHub Actions y AWS, con pruebas automatizadas para dormir tranquila.']];
+$('#how').innerHTML=H.map((h,i)=>`<div class="hw" tabindex="0"><span class="hud">0${i+1} · ${['ENTENDER','DISEÑAR','PROGRAMAR','PUBLICAR'][i]}</span><b>${h[0]}</b><p>${h[1]}</p></div>`).join('');
+
+/* lluvia de código */
+const cv=$('#rain'),cx=cv.getContext('2d');
+const code='public async Task<IActionResult> Aprobar(int id) { var s = await db.Solicitudes.FindAsync(id); s.Estado = Estado.Aprobada; await db.SaveChangesAsync(); } const ficha = signal<Trabajador | null>(null); this.http.get(`${api}/inventario`) SELECT nombre, cargo FROM trabajadores WHERE activo = true; git push origin feature/antonia dotnet ef database update ng build --configuration production docker build -t gestionti . aws ecs update-service ✦ ';
+const cols=['#b3a6f2','#a7bde6','#c9bff6','#b9c3dc','#98a6ea'];
+let W=0,Hh=0,drops=[],fs=15;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);fs=W<600?13:15;const n=Math.ceil(W/fs);drops=Array.from({length:n},(_,i)=>({y:Math.random()*-Hh/fs,k:(Math.random()*code.length)|0,c:cols[i%cols.length],v:.5+Math.random()*.8}));cx.fillStyle='#e7e7f6';cx.fillRect(0,0,W,Hh)};
+const frame=()=>{cx.fillStyle='rgba(231,231,246,.16)';cx.fillRect(0,0,W,Hh);cx.font=fs+'px "Share Tech Mono",monospace';drops.forEach((d,i)=>{const ch=code[d.k%code.length];d.k++;const y=d.y*fs;cx.fillStyle='#6a6fd6';cx.fillText(ch,i*fs,y);cx.fillStyle=d.c;cx.fillText(code[(d.k+7)%code.length],i*fs,y-fs);d.y+=d.v;if(y>Hh&&Math.random()>.97)d.y=0})};
+const rainRO=new ResizeObserver(size);rainRO.observe(cv);size();
+if(reduce){for(let i=0;i<60;i++)frame()}else{let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);setInterval(()=>{if(vis)frame()},55)}
+
+/* inclinación con el mouse */
+const tilt=(el,area,max)=>{if(reduce)return;area.addEventListener('pointermove',e=>{const r=area.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*max}deg) rotateX(${-y*max}deg)`;el.style.setProperty('--gx',(1-(x+.5))*100+'%')});area.addEventListener('pointerleave',()=>{el.style.transform=''})};
+tilt($('#disc'),$('#stage'),26);
+tilt($('#badge'),$('.badge-wrap'),20);
+
+/* proyectos */
+const P=[
+{t:'GestiónTI',s:'Plataforma de accesos',y:'2026',w:'Plataforma interna · práctica en MAF Chile',r:'Desarrollo full stack de punta a punta',d:'Plataforma para gestionar los accesos del personal: ingresos, cambios, egresos y VPN. Reemplazó un proceso de correos y planillas por flujos con plazos, avisos automáticos por correo y reportes. La desarrollé de punta a punta, desde levantar los requisitos con RRHH y TI hasta dejarla lista para producción.',tags:['.NET','C#','PostgreSQL','Angular','Microsoft Entra ID','Microsoft Graph','AWS','Docker','GitHub Actions'],flow:1},
+{t:'Inventario de equipos',s:'Módulo de GestiónTI',y:'2026',w:'Módulo extra · MAF Chile',d:'Registro de notebooks, celulares y otros equipos con su hoja de vida: a quién o a qué lugar están asignados, qué equipos hay que recuperar cuando alguien deja la empresa, reportes en Excel y PDF, e importación de los datos desde Excel.',tags:['.NET','Angular','PostgreSQL','ClosedXML']},
+{t:'Dashboard de tickets',s:'Mesa de servicios',y:'2026',w:'Power BI · MAF Chile',d:'Dashboard conectado a HubSpot para medir los incidentes, el volumen de tickets y sus tipos, y entender cómo se comporta la mesa de servicios.',tags:['Power BI','HubSpot']},
+{t:'Aula virtual Moodle',s:'Implementación y seguridad',y:'2025',w:'Proyecto independiente · OTEC de capacitación',r:'Implementación, administración y seguridad de la plataforma',c:'El organismo necesitaba un aula virtual propia para dictar cursos e-learning a empresas, con la identidad de su marca y preparada para los requisitos de SENCE.',b:['Implementé Moodle desde cero en un hosting compartido: base de datos, instalación en un subdominio y certificado HTTPS.','Monté y organicé los cursos: categorías, contenidos SCORM, recursos y evaluaciones.','Personalicé el diseño con SCSS sobre el tema Moove, alineado con el sitio web institucional.','Reforcé la seguridad con autenticación multifactor por rol, obligatoria para el equipo y transparente para los alumnos, y dejé activas las tareas programadas.','Diseñé roles a medida con mínimo privilegio para proveedores externos y evaluadores, sin acceso a datos personales de los alumnos.','Resolví incidencias del servidor junto al soporte del hosting.'],res:'Plataforma operativa con la marca de la OTEC, informe de seguridad de Moodle sin observaciones, MFA activo para todo el equipo y accesos de terceros controlados.',tags:['Moodle','PHP','MySQL / MariaDB','SCSS','Tema Moove','SCORM','MFA','cron']},
+{t:'Sitio web institucional',s:'Rediseño y rendimiento',y:'2025',w:'Proyecto independiente · OTEC de capacitación',r:'Desarrollo frontend y diseño',c:'El sitio era funcional pero genérico, tenía errores visibles y era pesado en celulares.',b:['Corregí errores de funcionamiento: contadores, filtros, menú móvil y títulos vacíos.','Rediseñé la identidad visual: paleta, tipografía y una red de puntos interactiva propia en canvas.','Optimicé las imágenes a WebP con carga diferida.','Implementé SEO técnico (metadatos, Open Graph y datos estructurados) y accesibilidad: contraste AA, foco visible, navegación por teclado y respeto de "reducir movimiento".'],res:'Imágenes de unos 10 MB a unos 150 KB, sitio adaptado a todas las pantallas y con una identidad común con el aula virtual.',tags:['HTML5','CSS3','JavaScript','Canvas','SEO','Accesibilidad']},
+{t:'Sitio web corporativo',s:'Diagnóstico, UX/UI y desarrollo',y:'2025',w:'Proyecto independiente · consultora de desarrollo organizacional',r:'Diagnóstico, diseño UX/UI y desarrollo',c:'Reposicionar a la consultora como especialista en ecosistemas formativos, según un requerimiento formal de 15 puntos de la dirección.',b:['Diagnostiqué el sitio existente: rendimiento, contenido y riesgos legales.','Presenté dos propuestas visuales con tablero de diseño y mockups del antes y después.','Desarrollé el sitio aprobado: un ecosistema interactivo de 8 soluciones con fichas ampliadas, formularios con antispam y consentimiento de datos, y contenido que se actualiza sin tocar código.','Entregué a la dirección un informe de avance con el estado de cada punto del requerimiento.'],res:'El sitio pasó de 39 MB a menos de 0,3 MB, cumple el requerimiento y lo administra el propio cliente.',tags:['HTML5','CSS3','JavaScript','UX/UI','Google Sheets']},
+{t:'Proveedores e-learning',s:'Coordinación y protección de datos',y:'2025',w:'Coordinación técnica · OTEC de capacitación',r:'Coordinación técnica',b:['Revisé la orden de servicio y negocié condiciones: material editable, ronda de revisión y pagos por hito.','Preparé el acuerdo de confidencialidad y uso de accesos, y un protocolo para entregar credenciales de forma segura.','Gestioné los consentimientos de datos personales de los facilitadores, según la normativa chilena.','Revisé la calidad de 5 cursos e-learning con una pauta propia y detecté desviaciones de alcance antes de presentarlos a SENCE.','Elaboré un manual de marca para proveedores.'],tags:['Gestión de proveedores','Protección de datos','Control de calidad','SENCE']},
+{t:'Aplicaciones web',s:'Bluetree',y:'2024',w:'Desarrolladora full stack · Bluetree',d:'Desarrollé aplicaciones web a partir de diseños en Figma, con APIs protegidas por token, procedimientos almacenados en SQL y servicios en AWS. También hice QA y pruebas funcionales.',tags:['.NET 6','React','SQL','AWS','Figma']}
+];
+const flow=[['Jefatura','pide el acceso'],['RRHH','revisa y aprueba',1],['TI','ejecuta en plazo'],['Listo','datos al día']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tracks=$('#tracks'),panel=$('#panel');
+tracks.innerHTML=P.map((p,i)=>`<button class="tr" role="tab" id="t${i}" aria-controls="panel" aria-selected="false" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(p.t)}</b><small>${esc(p.s)}</small></span><span class="y">${p.y}</span></button>`).join('');
+const show=i=>{const p=P[i];[...tracks.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ panel.setAttribute('aria-labelledby','t'+i);
+ panel.innerHTML=`<div class="head"><div class="mini"></div><div><div class="hud">TRACK ${String(i+1).padStart(2,'0')} · ${p.y}</div><h3>${esc(p.t)}</h3><div class="where">${esc(p.w)}</div></div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>${p.r?`<div class="role2"><span class="hud">ROL</span> ${esc(p.r)}</div>`:''}${p.c?`<p><b>Desafío:</b> ${esc(p.c)}</p>`:''}${p.d?`<p>${esc(p.d)}</p>`:''}${p.b?`<p class="hud" style="margin:14px 0 6px">QUÉ HICE</p><ul class="did">${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.res?`<div class="win"><span class="hud">RESULTADO</span>${esc(p.res)}</div>`:''}<div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.flow?`<div class="flow">${flow.map((f,k)=>`<div class="step${f[2]?' hl':''}"><span class="hud" style="font-size:11px">0${k+1}</span><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>`:''}`};
+tracks.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b)show(+b.dataset.i)});
+tracks.addEventListener('keydown',e=>{const cur=[...tracks.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(cur+1)%P.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(cur-1+P.length)%P.length;if(n!==null){e.preventDefault();show(n);tracks.children[n].focus()}});
+show(0);
+
+/* ventana de descargas */
+const K=[['.NET','Backend','MAF Chile, Bluetree'],['C#','Backend','MAF Chile, Bluetree'],['ASP.NET Core','Backend','MAF Chile'],['Entity Framework','Backend','MAF Chile'],['PostgreSQL','Backend','MAF Chile'],['SQL','Backend','Bluetree, MAF Chile'],['Angular','Frontend','MAF Chile'],['React','Frontend','Bluetree'],['TypeScript','Frontend','MAF Chile'],['JavaScript','Frontend','Sitios web, Bluetree'],['HTML y CSS','Frontend','Sitios web, MAF Chile'],['Figma','Frontend','Bluetree'],['AWS','Nube','MAF Chile, Bluetree'],['Docker','Nube','MAF Chile'],['GitHub Actions','Nube','MAF Chile'],['Microsoft Entra ID','Nube','MAF Chile'],['Microsoft Graph','Nube','MAF Chile'],['Power BI','Datos','MAF Chile'],['HubSpot','Datos','MAF Chile'],['Moodle','Datos','Aula virtual'],['PHP','Backend','Aula virtual'],['MySQL / MariaDB','Backend','Aula virtual'],['SCSS','Frontend','Aula virtual'],['Canvas','Frontend','Sitio institucional'],['Google Sheets','Datos','Sitio corporativo'],['WordPress','Datos','Sitios web']];
+const ext={Backend:'cs',Frontend:'ts',Nube:'yml',Datos:'pbix'};
+let filtro='Todos',selK=null;
+const rows=$('#rows'),q=$('#q'),status=$('#status'),filters=$('#filters');
+filters.innerHTML=['Todos','Backend','Frontend','Nube','Datos'].map(f=>`<button type="button" class="fl" aria-pressed="${f==='Todos'}" data-f="${f}">${f}</button>`).join('');
+const render=()=>{const t=q.value.trim().toLowerCase();const L=K.filter(k=>(filtro==='Todos'||k[1]===filtro)&&(!t||k.join(' ').toLowerCase().includes(t)));
+ rows.innerHTML=L.length?L.map(k=>`<tr tabindex="0" data-n="${esc(k[0])}" class="${k[0]===selK?'sel':''}"><td><span class="fi">${k[1][0]}</span>${esc(k[0])}.${ext[k[1]]}</td><td>${k[1]}</td><td>${esc(k[2])}</td><td>${k[2].split(',').length}</td><td class="ok2">✔ Listo</td></tr>`).join(''):`<tr><td colspan="5">Sin resultados para “${esc(q.value)}”.</td></tr>`;
+ status.innerHTML=`<span>Conectada · ${L.length} resultado${L.length===1?'':'s'}</span><span>${selK?'Seleccionado: '+esc(selK):'Haz clic en un archivo para reproducirlo'}</span>`};
+q.addEventListener('input',render);
+filters.addEventListener('click',e=>{const b=e.target.closest('.fl');if(!b)return;filtro=b.dataset.f;[...filters.children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const app=$('#app'),pg=$('#pg'),play=$('#play');let pv=0,pt=0;
+const start=()=>{if(reduce){pg.style.width='100%';return}app.classList.add('on');play.textContent='❚❚';play.setAttribute('aria-label','Pausar');clearInterval(pt);pt=setInterval(()=>{pv=(pv+.6)%100;pg.style.width=pv+'%'},80)};
+const stop=()=>{app.classList.remove('on');clearInterval(pt);play.textContent='▶';play.setAttribute('aria-label','Reproducir')};
+play.addEventListener('click',()=>app.classList.contains('on')?stop():start());
+const pick=tr=>{if(!tr||!tr.dataset.n)return;selK=tr.dataset.n;$('#np').textContent='Sonando: '+selK.toLowerCase().split(' ').join('_')+'.mp3';start();render()};
+rows.addEventListener('click',e=>pick(e.target.closest('tr')));
+rows.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('tr'))}});
+render();
+const D=[['Scrum Master Professional Certificate','CertiProf',1],['AWS Academy Cloud Foundations','AWS Academy',1],['Python Essentials 1','Cisco',1],['Diseño UX/UI','Curso',1],['Uso y manejo de herramientas de Python','SENCE',1],['Analista Programadora','Duoc UC · 2024',1],['Ingeniería en Informática','Duoc UC · título en proceso',0]];
+$('#dl').innerHTML=D.map(d=>`<tr><td><span class="fi">✦</span>${d[0]}</td><td>${d[1]}</td><td><span class="dbar${d[2]?'':' run'}"><i style="${d[2]?'width:100%':''}"></i></span> ${d[2]?'<span class="ok2">100% completado</span>':'en proceso'}</td></tr>`).join('');
+document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.setAttribute('aria-selected',x===b));$('#v-buscar').hidden=b.dataset.v!=='buscar';$('#v-desc').hidden=b.dataset.v!=='desc';if(b.dataset.v==='desc')status.innerHTML='<span>7 descargas</span><span>6 completadas · 1 en proceso</span>';else render()}));
+
+/* trayectoria */
+const T=[['2026','Desarrolladora full stack · MAF Chile','Práctica profesional. Desarrollé GestiónTI de punta a punta y un dashboard en Power BI.'],['2025 – hoy','Desarrolladora web independiente','Aula virtual Moodle, sitios web institucionales y coordinación de proveedores e-learning.'],['2025 – hoy','Soporte técnico · Samsung','Diagnóstico y solución de fallas de software, y atención a usuarios.'],['2024 – 2025','Desarrolladora full stack · Bluetree','Aplicaciones web con .NET 6, React, SQL y AWS.'],['2025 – 2026','Ingeniería en Informática · Duoc UC','Egresada.'],['2022 – 2024','Analista Programadora · Duoc UC','Titulada.']];
+$('#timeline').innerHTML=T.map(i=>`<div class="item"><div class="when">${i[0]}</div><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
+document.querySelectorAll('.item').forEach(el=>tilt(el,el,10));
+
+/* menú activo */
+const links=[...document.querySelectorAll('.top .links a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+
+/* destellos que siguen el cursor */
+if(!reduce&&matchMedia('(pointer:fine)').matches){let last=0;$('#inicio').addEventListener('pointermove',e=>{const now=performance.now();if(now-last<90)return;last=now;const s=document.createElement('span');s.className='spark';s.textContent=Math.random()<.5?'✦':'✧';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--dx',(Math.random()*24-12)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)})}
+}
+</script>
+
+</body>
+</html>
