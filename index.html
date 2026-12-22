@@ -302,7 +302,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <p>Me mueve aprender. Si algo no lo sé, lo aprendo en el camino, y si algo se puede automatizar, lo automatizo. Soy Analista Programadora titulada y egresada de Ingeniería en Informática (Duoc UC).</p>
 </div>
 <div class="stats">
-<div class="stat"><span class="hud">01</span><b>2</b><span>años desarrollando full stack</span></div>
+<div class="stat"><span class="hud">01</span><b>4+</b><span>años programando, desde 2022</span></div>
 <div class="stat"><span class="hud">02</span><b>1</b><span>plataforma completa lista para producción</span></div>
 <div class="stat"><span class="hud">03</span><b>4</b><span>flujos de aprobación en un solo sistema</span></div>
 <div class="stat"><span class="hud">04</span><b>246</b><span>tests automatizados en el backend</span></div>
@@ -456,7 +456,7 @@ $('#dl').innerHTML=D.map(d=>`<tr><td><span class="fi">✦</span>${d[0]}</td><td>
 document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tb').forEach(x=>x.setAttribute('aria-selected',x===b));$('#v-buscar').hidden=b.dataset.v!=='buscar';$('#v-desc').hidden=b.dataset.v!=='desc';if(b.dataset.v==='desc')status.innerHTML='<span>7 descargas</span><span>6 completadas · 1 en proceso</span>';else render()}));
 
 /* trayectoria */
-const T=[['2026','Desarrolladora full stack · MAF Chile','Práctica profesional. Desarrollé GestiónTI de punta a punta y un dashboard en Power BI.'],['2025 – hoy','Desarrolladora web independiente','Aula virtual Moodle, sitios web institucionales y coordinación de proveedores e-learning.'],['2025 – hoy','Soporte técnico · Samsung','Diagnóstico y solución de fallas de software, y atención a usuarios.'],['2024 – 2025','Desarrolladora full stack · Bluetree','Aplicaciones web con .NET 6, React, SQL y AWS.'],['2025 – 2026','Ingeniería en Informática · Duoc UC','Egresada.'],['2022 – 2024','Analista Programadora · Duoc UC','Titulada.']];
+const T=[['2026','Desarrolladora full stack · MAF Chile','Práctica profesional. Desarrollé GestiónTI de punta a punta y un dashboard en Power BI.'],['2025 – hoy','Desarrolladora web independiente','Aula virtual Moodle, sitios web institucionales y coordinación de proveedores e-learning.'],['2025 – hoy','Soporte técnico · Samsung','Diagnóstico y solución de fallas de software, y atención a usuarios.'],['2024 – 2025','Desarrolladora full stack · Bluetree','Aplicaciones web con .NET 6, React, SQL y AWS.'],['2025 – 2026','Ingeniería en Informática · Duoc UC','Egresada.'],['2022 – 2024','Analista Programadora · Duoc UC','Titulada. Aquí empecé a programar: una app móvil en Ionic para registrar asistencia con QR y, como proyecto de título, un e-commerce en Django con pasarela de pago de Mercado Pago.']];
 $('#timeline').innerHTML=T.map(i=>`<div class="item"><div class="when">${i[0]}</div><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
 document.querySelectorAll('.item').forEach(el=>tilt(el,el,10));
 
