@@ -265,6 +265,12 @@ dialog.det::backdrop{background:rgba(13,14,18,.5)}
 @keyframes gl2{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .spec .mov~span{z-index:2;color:#fff;mix-blend-mode:difference}
 @media(prefers-reduced-motion:reduce){.ht,.hb,.glint{animation:none}}
+
+/* ajustes celular */
+.ph2{display:none}
+@media(max-width:760px){.pc{display:none}.ph2{display:inline}}
+@media(max-width:480px){.top .lg{display:none}.top{justify-content:center}.top nav a{padding:7px 8px;font-size:10.5px}
+.foot{flex-direction:column;gap:10px}.spec .t3,.spec .t4{display:none}.pj .ring{display:none}}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:2147483000;background:rgba(13,14,18,.94);display:flex;align-items:center;justify-content:center;padding:56px 64px}.lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out;outline:1.5px solid #fff;outline-offset:6px}
@@ -339,7 +345,7 @@ dialog.det::backdrop{background:rgba(13,14,18,.5)}
 </div></section>
 
 <section class="stack" id="stack"><div class="wrap">
-<div class="sh rv"><span class="n">03 / 05</span><h2>Stack</h2><p>Pasa el mouse por una tecnología para ver dónde la usé.</p></div>
+<div class="sh rv"><span class="n">03 / 05</span><h2>Stack</h2><p><span class="pc">Pasa el mouse por una tecnología para ver dónde la usé.</span><span class="ph2">Las herramientas que uso, por área.</span></p></div>
 <div class="map rv" id="map"><svg id="lnks" aria-hidden="true"></svg><span class="mapinfo" id="mapinfo">Mapa de herramientas</span></div>
 </div></section>
 
